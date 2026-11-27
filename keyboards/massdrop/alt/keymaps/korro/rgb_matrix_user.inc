@@ -28,7 +28,7 @@ static bool KORRO(effect_params_t* params) {
         bool is_modifier  = HAS_FLAGS(flags, LED_FLAG_MODIFIER);
 
         if ((is_underglow || is_modifier) && !korro_alpha_color(i)) {
-            hsv.h += 128;
+            hsv.h += KORRO_SEC;
         }
 
         RGB rgb = rgb_matrix_hsv_to_rgb(hsv);

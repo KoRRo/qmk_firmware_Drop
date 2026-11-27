@@ -134,13 +134,21 @@ enum korro_key_type { KT_NONE, KT_RGB, KT_SYS, KT_NAV, KT_LAYER, KT_GAME };
 
 // Rotazione di tinta rispetto a quella scelta (0-255 = 0-360 gradi),
 // nello stesso ordine dell'enum qui sopra
+// Le evidenziazioni si spalmano nell'arco piu' ampio tra principale e secondario
+#if KORRO_SEC > 128
+#    define KORRO_ARC_START 0
+#    define KORRO_ARC_LEN   (KORRO_SEC)
+#else
+#    define KORRO_ARC_START (KORRO_SEC)
+#    define KORRO_ARC_LEN   (256 - KORRO_SEC)
+#endif
 static const uint8_t korro_hue_offset[] = {
-    0,    // KT_NONE   (non usato)
-    43,   // KT_RGB    controlli luci
-    171,  // KT_SYS    bootloader, NKRO, debug, USB, Stamp/Scorr/Pausa
-    85,   // KT_NAV    Home, Fine, Pag su/giu
-    213,  // KT_LAYER  cambio layer
-    64,   // KT_GAME   WASD nel layer 2
+    0,                                          // KT_NONE   (non usato)
+    KORRO_ARC_START + KORRO_ARC_LEN * 1 / 5,    // KT_RGB    controlli luci
+    KORRO_ARC_START + KORRO_ARC_LEN * 4 / 5,    // KT_SYS    bootloader, NKRO, debug, USB, Stamp/Scorr/Pausa
+    KORRO_ARC_START + KORRO_ARC_LEN * 2 / 5,    // KT_NAV    Home, Fine, Pag su/giu
+    KORRO_ARC_START + KORRO_ARC_LEN * 3 / 5,    // KT_LAYER  cambio layer
+    KORRO_ARC_START + KORRO_ARC_LEN / 2,        // KT_GAME   WASD nel layer 2
 };
 
 static uint8_t korro_key_type(uint8_t layer, uint16_t kc) {
